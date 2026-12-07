@@ -1,0 +1,10 @@
+services:
+  sync-server:
+    networks:
+      caddy:
+        aliases:
+          - bsync-sync-server
+
+networks:
+  caddy:
+    external: true

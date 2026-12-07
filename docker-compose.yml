@@ -1,19 +1,16 @@
 services:
   sync-server:
-    image: ${SYNC_SERVER_IMAGE:-ghcr.io/notbad-one/bsync-sync-server:latest}
     build:
       context: .
       dockerfile: Dockerfile.sync-server
-    container_name: bsync-sync-server
     restart: unless-stopped
     environment:
-      WS_SERVER_URL: ${WS_SERVER_URL:-ws://0.0.0.0:8787}
-      WXT_WS_SERVER: ${WXT_WS_SERVER:-}
+      PORT: "${PORT:-8787}"
     expose:
-      - "8787"
-    networks:
-      - caddy
-
-networks:
-  caddy:
-    external: true
+      - "${PORT:-8787}"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:$${PORT}/"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
