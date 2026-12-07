@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import {
   createProtocolMessage,
@@ -8,14 +9,14 @@ import {
 import {
   ConnectionManager,
   type ConnectionSocket,
-} from '../../extension/lib/connection/connection-manager';
+} from '@bsync/sync-protocol/connection-manager';
 
 const port = 30_000 + Math.floor(Math.random() * 10_000);
 let serverProcess: Bun.Subprocess;
 
 beforeAll(async () => {
-  serverProcess = Bun.spawn(['bun', 'src/index.ts'], {
-    cwd: new URL('../', import.meta.url).pathname,
+  serverProcess = Bun.spawn([process.execPath, 'src/index.ts'], {
+    cwd: fileURLToPath(new URL('../', import.meta.url)),
     env: { ...process.env, PORT: String(port) },
     stdout: 'ignore',
     stderr: 'ignore',

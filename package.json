@@ -1,0 +1,15 @@
+{
+  "name": "bsync-server",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/sync-server dev",
+    "start": "bun run --cwd apps/sync-server start",
+    "compile": "bun run --cwd packages/sync-protocol compile && bun run --cwd apps/sync-server compile",
+    "test": "bun test"
+  }
+}

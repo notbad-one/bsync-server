@@ -1,6 +1,6 @@
 services:
   sync-server:
-    image: ${SYNC_SERVER_IMAGE:-ghcr.io/badtochka/bsync-sync-server:latest}
+    image: ${SYNC_SERVER_IMAGE:-ghcr.io/notbad-one/bsync-sync-server:latest}
     build:
       context: .
       dockerfile: Dockerfile.sync-server
